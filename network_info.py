@@ -7,4 +7,4 @@ def get_default_gateway():
             return line.split()[1]
     return None
 
-print(get_default_gateway())
+get_default_gateway()

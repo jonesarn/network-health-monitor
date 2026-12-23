@@ -1,5 +1,6 @@
 import subprocess
-from urllib import response
+from network_info import get_default_gateway
+
 
 devices = [
     {"Hostname": "Router-01", "IP": "192.168.1.1","Device Type": "Router"},
@@ -32,5 +33,19 @@ def get_local_ip(device):
    response = subprocess.run(["ifconfig", "en0"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
    return response.stdout.decode('utf-8').split( 'inet ')[1].split(' ')[0]
 
-get_local_ip(devices[0])
-get_network_health_summary(devices)
+def check_gateway_status():
+    gateway = get_default_gateway()
+    response =subprocess.run(["ping",'-c','1',get_default_gateway()])
+    if response.returncode == 0:
+        print(f"Gateway Status: Reachable")
+    else:
+        print(f"Gateway Stutus: Unreachable")
+check_gateway_status()
+
+        
+        
+
+
+#get_local_ip(devices[0])
+#get_network_health_summary(devices)
+print(get_default_gateway())
