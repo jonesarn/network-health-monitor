@@ -33,3 +33,4 @@ def get_local_ip(device):
    return response.stdout.decode('utf-8').split( 'inet ')[1].split(' ')[0]
 
 get_local_ip(devices[0])
+get_network_health_summary(devices)
