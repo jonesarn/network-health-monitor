@@ -91,13 +91,15 @@ Unreachable Devices: 2
 
 The example device addresses are placeholders. A failed ICMP check does not necessarily mean a device is offline.
 
+
 ## Project Roadmap
 
 - [x] Device inventory
 - [x] ICMP reachability checks
 - [x] Network health summary
 - [x] Local IPv4 detection
-- [ ] Default gateway detection
+- [x] Default gateway detection
+- [x] Default gateway connectivity check
 - [ ] Latency monitoring
 - [ ] Packet loss measurement
 - [ ] DNS troubleshooting
@@ -106,6 +108,7 @@ The example device addresses are placeholders. A failed ICMP check does not nece
 - [ ] JSON report generation
 - [ ] Automated monitoring
 - [ ] Web dashboard
+
 
 ## Learning Objectives
 
