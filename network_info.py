@@ -1,4 +1,5 @@
 import subprocess
+import platform
 
 def get_default_gateway():
     response = subprocess.run(["route","-n","get","default"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)

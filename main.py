@@ -1,5 +1,7 @@
 import subprocess
 from network_info import get_default_gateway
+import platform
+import os
 
 
 devices = [
@@ -7,6 +9,13 @@ devices = [
     {"Hostname": "Switch-01", "IP": "192.168.1.2","Device Type": "Switch"},
     {"Hostname": "Server-01", "IP": "192.168.1.3","Device Type": "Server"}
 ]
+def ping_device(ip_address):
+    os_type = platform.system()
+    if os.type == "Windows":
+        flag = "-n"
+    else:
+        flag = "-c"
+
 def print_device_info(devices):
     for device in devices:
         print(f"Hostname: {device['Hostname']} | IP: {device['IP']} | Device Type: {device['Device Type']}")
@@ -14,12 +23,11 @@ def print_device_info(devices):
 
 def check_device_status(devices):
     for device in devices:
-        response = subprocess.run(["ping", "-c", "1", device["IP"]], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        if response.returncode == 0:
-            print(f"{device['Hostname']} ({device['IP']}) is reachable.")
+        if ping_device(device['IP']):
+            print(f"{device['Hostname']} ({device["IP"]}) is reachable")
         else:
             print(f"{device['Hostname']} ({device['IP']}) is not reachable.")
-
+    
 def get_network_health_summary(devices):
     for device in devices:  
         print("Network Health Summary")
@@ -40,6 +48,13 @@ def check_gateway_status():
         print(f"Gateway Status: Reachable")
     else:
         print(f"Gateway Stutus: Unreachable")
+#def get_latency():
+#    my_ping = get_default_gateway()
+#    response =subprocess.run(["ping",'-c','1',get_default_gateway()])
+#    return response.stdout.decode('utf-8').split( 'time')[1].split(' ')[0]
+
+
+#get_latency()   
 check_gateway_status()
 
         
@@ -47,5 +62,5 @@ check_gateway_status()
 
 
 #get_local_ip(devices[0])
-#get_network_health_summary(devices)
+get_network_health_summary(devices)
 print(get_default_gateway())
